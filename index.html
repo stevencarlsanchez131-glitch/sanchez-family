@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Sanchez Family</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        /* Navigation Bar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+        }
+
+        nav a:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section - Family Together */
+        .hero {
+            margin-top: 60px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: #2d3748;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: #4a5568;
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .family-photo-container {
+            position: relative;
+            width: 500px;
+            height: 500px;
+            max-width: 90vw;
+            max-height: 90vw;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: fadeIn 1.5s ease 0.6s both;
+            transition: transform 0.3s ease;
+        }
+
+        .family-photo-container:hover {
+            transform: scale(1.02);
+        }
+
+        .family-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            padding: 2rem;
+            color: white;
+        }
+
+        .scroll-indicator {
+            margin-top: 3rem;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+
+        .scroll-indicator span {
+            display: block;
+            font-size: 2rem;
+            color: #667eea;
+        }
+
+        /* Family Members Section */
+        .members-section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #2d3748;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        /* Individual Member Card */
+        .member-card {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            margin-bottom: 4rem;
+            padding: 2.5rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .member-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .member-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .member-card:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .member-photo {
+            width: 300px;
+            height: 300px;
+            min-width: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #667eea;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .member-card:hover .member-photo {
+            transform: rotate(3deg) scale(1.05);
+            border-color: #764ba2;
+        }
+
+        .member-info {
+            flex: 1;
+        }
+
+        .member-name {
+            font-size: 2.2rem;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+
+        .member-role {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .member-birthday {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #667eea;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .member-birthday::before {
+            content: '🎂';
+            font-size: 1.3rem;
+        }
+
+        .member-description {
+            font-size: 1.1rem;
+            color: #4a5568;
+            line-height: 1.8;
+        }
+
+        .member-description p {
+            margin-bottom: 1rem;
+        }
+
+        .member-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .tag {
+            background: #edf2f7;
+            color: #4a5568;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+        }
+
+        /* See More Button */
+        .see-more-btn {
+            display: inline-block;
+            margin-top: 1.5rem;
+            padding: 0.8rem 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .see-more-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        .see-more-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Friends Section - Different Style */
+        .friends-section {
+            margin-top: 2rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 20px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .friends-section.show {
+            display: block;
+        }
+
+        .friends-title {
+            text-align: center;
+            font-size: 2rem;
+            color: #8b4513;
+            margin-bottom: 2rem;
+        }
+
+        .friends-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #e67e22;
+            margin: 0.5rem auto;
+            border-radius: 2px;
+        }
+
+        .friend-card {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .friend-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+
+        .friend-card:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .friend-photo {
+            width: 150px;
+            height: 150px;
+            min-width: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #e67e22;
+            box-shadow: 0 5px 15px rgba(230, 126, 34, 0.3);
+        }
+
+        .friend-info {
+            flex: 1;
+        }
+
+        .friend-name {
+            font-size: 1.5rem;
+            color: #5d4037;
+            margin-bottom: 0.3rem;
+        }
+
+        .friend-role {
+            display: inline-block;
+            background: #e67e22;
+            color: white;
+            padding: 0.2rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .friend-birthday {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #e67e22;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .friend-birthday::before {
+            content: '🎂';
+            font-size: 1.1rem;
+        }
+
+        .friend-description {
+            font-size: 1rem;
+            color: #6d4c41;
+            line-height: 1.6;
+        }
+
+        .friend-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: 1rem;
+        }
+
+        .friend-tag {
+            background: #fff3e0;
+            color: #e65100;
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #2d3748;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-20px);
+            }
+            60% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .member-card,
+            .member-card:nth-child(even),
+            .friend-card,
+            .friend-card:nth-child(even) {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .member-photo {
+                width: 200px;
+                height: 200px;
+                min-width: 200px;
+            }
+
+            .friend-photo {
+                width: 120px;
+                height: 120px;
+                min-width: 120px;
+            }
+
+            nav ul {
+                gap: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#family-details">Family Details</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h1>The Sanchez Family</h1>
+        <p class="subtitle">By: Steven Carl Sanchez</p>
+        
+        <div class="family-photo-container">
+            <img src="images/HOUSE.jpg" 
+                 alt="Sanchez Family Together" 
+                 class="family-photo">
+            <div class="photo-overlay">
+                <p>Our Family, Our Story</p>
+            </div>
+        </div>
+
+        <div class="scroll-indicator" onclick="document.getElementById('family-details').scrollIntoView({behavior: 'smooth'})">
+            <span>↓</span>
+            <p style="color: #667eea; margin-top: 0.5rem;">Scroll to meet us</p>
+        </div>
+    </section>
+
+    <!-- Family Members Section -->
+    <section id="family-details" class="members-section">
+        <h2 class="section-title">Meet Our Family</h2>
+
+        <!-- Member 1 -->
+        <article class="member-card">
+            <img src="images/NANAY.jpg" 
+                 alt="THELMA Y. SANCHEZ" 
+                 class="member-photo">
+            <div class="member-info">
+                <h3 class="member-name">Thelma Y. Sanchez</h3>
+                <span class="member-role">GRANDMOTHER</span>
+                <div class="member-birthday">April 12, 1956</div>
+                <div class="member-description">
+                    <p>My grandmother has been one of the most important people in my life. Since I was little, she has taken care of me with endless love, patience, and sacrifice. She guided me, comforted me during difficult times, and always made sure I felt safe and cared for.</p>
+                    <p>Her kindness and support helped shape the person I am today, and I will always be grateful for everything she has done for me.</p>
+                </div>
+                <div class="member-tags">
+                    <span class="tag">Caring</span>
+                    <span class="tag">Supportive</span>
+                    <span class="tag">Selfless</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- Member 2 -->
+        <article class="member-card">
+            <img src="images/TATAY.jpg" 
+                 alt="OSCAR C. SANCHEZ" 
+                 class="member-photo">
+            <div class="member-info">
+                <h3 class="member-name">Oscar C. Sanchez</h3>
+                <span class="member-role">GRANDFATHER</span>
+                <div class="member-birthday">October 29, 1957</div>
+                <div class="member-description">
+                    <p>My tatay is a hardworking and responsible person who always does his best to provide and support our family. He is protective, caring, and willing to make sacrifices to ensure we have a better life.</p>
+                    <p>Through his guidance and strength, he teaches me the value of perseverance, discipline, and responsibility.</p>
+                </div>
+                <div class="member-tags">
+                    <span class="tag">Hardworking</span>
+                    <span class="tag">Protective</span>
+                    <span class="tag">Responsible</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- Member 3 -->
+        <article class="member-card">
+            <img src="images/MOTHER.jpg" 
+                 alt="RACHEL Y. SANCHEZ" 
+                 class="member-photo">
+            <div class="member-info">
+                <h3 class="member-name">Rachel Y. Sanchez</h3>
+                <span class="member-role">MOTHER</span>
+                <div class="member-birthday">May 6, 1988</div>
+                <div class="member-description">
+                    <p>My mother is a loving and caring person who always supports and understands me. She works hard for our family and constantly encourages me to do my best in life.</p>
+                    <p>Her patience, kindness, and sacrifices inspire me every day, and I am thankful for all the love and guidance she gives me.</p>
+                </div>
+                <div class="member-tags">
+                    <span class="tag">Loving</span>
+                    <span class="tag">Patient</span>
+                    <span class="tag">Supportive</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- Member 4 -->
+        <article class="member-card">
+            <img src="images/TITA.jpg" 
+                 alt="RIZALETH Y. SANCHEZ" 
+                 class="member-photo">
+            <div class="member-info">
+                <h3 class="member-name">Rizaleth Y. Sanchez</h3>
+                <span class="member-role">TITA</span>
+                <div class="member-birthday">January 6, 1983</div>
+                <div class="member-description">
+                    <p>My tita is a kind and caring person who is always willing to help and support our family. She brings comfort and joy through her thoughtfulness and understanding.</p>
+                    <p>Her guidance, generosity, and cheerful presence make her someone I truly appreciate and look up to.</p>
+                </div>
+                <div class="member-tags">
+                    <span class="tag">Kind</span>
+                    <span class="tag">Helpful</span>
+                    <span class="tag">Caring</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- Member 5 - YOU (Steven Carl Sanchez) -->
+        <article class="member-card">
+            <img src="images/STEVEN.jpg" 
+                 alt="STEVEN CARL SANCHEZ" 
+                 class="member-photo">
+            <div class="member-info">
+                <h3 class="member-name">Steven Carl Sanchez</h3>
+                <span class="member-role">ME</span>
+                <div class="member-birthday">February 25, 2007</div>
+                <div class="member-description">
+                    <p>I am the son of Rachel Y. Sanchez, I am someone who enjoys playing games, watching anime, and trying new things. I like exploring different interests and experiences, which helps me learn and have fun at the same time.</p>
+                    <p>I am a relaxed person who enjoys spending time doing the things I love while staying open to new adventures and opportunities.</p>
+                </div>
+                <div class="member-tags">
+                    <span class="tag">Curios</span>
+                    <span class="tag">Relaxed</span>
+                    <span class="tag">Adventurous</span>
+                </div>
+
+                <!-- See More Button inside YOUR section -->
+                <button class="see-more-btn" onclick="toggleFriends()">See More 👥</button>
+
+                <!-- Hidden Friends Section -->
+                <div id="friendsSection" class="friends-section">
+                    <h3 class="friends-title">My Friends</h3>
+
+                    <!-- Friend 1 -->
+                    <div class="friend-card">
+                        <img src="images/FRED.jpg" alt="Friend 1" class="friend-photo">
+                        <div class="friend-info">
+                            <h4 class="friend-name">Frederick V. Verano</h4>
+                            <span class="friend-role">Friend</span>
+                            <div class="friend-birthday">September 9, 2007</div>
+                            <div class="friend-description">
+                                <p>My First ever friend and we play a lot of games</p>
+                            </div>
+                            <div class="friend-tags">
+                                <span class="friend-tag">Broskie</span>
+                                <span class="friend-tag">Brother</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Friend 2 -->
+                    <div class="friend-card">
+                        <img src="images/NIN.jpg" alt="Friend 2" class="friend-photo">
+                        <div class="friend-info">
+                            <h4 class="friend-name">Niño Angelo M. Redondo</h4>
+                            <span class="friend-role">Friend</span>
+                            <div class="friend-birthday">December 16, 2005</div>
+                            <div class="friend-description">
+                                <p>A fun and energetic friend who enjoys anything related to technology.</p>
+                            </div>
+                            <div class="friend-tags">
+                                <span class="friend-tag">Friendly</span>
+                                <span class="friend-tag">Entertaining</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Friend 3 -->
+                    <div class="friend-card">
+                        <img src="images/ADRIAN.jpg" alt="Friend 3" class="friend-photo">
+                        <div class="friend-info">
+                            <h4 class="friend-name">Adrian Z. Ibay</h4>
+                            <span class="friend-role">Friend</span>
+                            <div class="friend-birthday">May 26, 2008</div>
+                            <div class="friend-description">
+                                <p>Someone who has been part of my early gaming days when you both used phones to play together. He’s the type of friend who brings nostalgia and reminds you of simpler, fun times.</p>
+                            </div>
+                            <div class="friend-tags">
+                                <span class="friend-tag">Chill</span>
+                                <span class="friend-tag">Fun</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Add more friends by copying the friend-card block above -->
+
+                </div>
+            </div>
+        </article>
+
+    </section>
+
+    <footer>
+        <p>  The Sanchez Family | Made with Love</p>
+    </footer>
+
+    <script>
+        // Scroll animation for member cards
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.member-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Toggle Friends Section
+        function toggleFriends() {
+            const friendsSection = document.getElementById('friendsSection');
+            const btn = document.querySelector('.see-more-btn');
+            
+            if (friendsSection.classList.contains('show')) {
+                friendsSection.classList.remove('show');
+                btn.textContent = 'See More 👥';
+            } else {
+                friendsSection.classList.add('show');
+                btn.textContent = 'See Less 👆';
+                // Scroll to friends section smoothly
+                setTimeout(() => {
+                    friendsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 100);
+            }
+        }
+    </script>
+
+</body>
+</html>
